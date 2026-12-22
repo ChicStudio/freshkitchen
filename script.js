@@ -18,10 +18,30 @@ const el = (tag, props = {}, ...children) => {
 };
 const external = (href, text) => el("a", { href, textContent: text, target: "_blank", rel: "noopener" });
 
+// Secours pour les navigateurs sans <dialog>
+$$("dialog").forEach(d => {
+  if (typeof d.showModal === "function") return;
+  d.classList.add("no-native");
+  d.showModal = () => d.setAttribute("open", "");
+  d.close = () => d.removeAttribute("open");
+  $$('form[method="dialog"]', d).forEach(f => f.addEventListener("submit", e => { e.preventDefault(); d.close(); }));
+});
+
+// Liens internes : défilement géré ici pour fonctionner aussi dans les aperçus intégrés
+document.addEventListener("click", e => {
+  const link = e.target.closest('a[href^="#"]');
+  const target = link && document.getElementById(link.getAttribute("href").slice(1));
+  if (!target) return;
+  e.preventDefault();
+  const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const top = target.id === "home" ? 0 : target.getBoundingClientRect().top + scrollY - 76;
+  scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+  try { history.replaceState(null, "", `#${target.id}`); } catch (err) {}
+});
+
 // Optional contact details
 const wa = CONFIG.whatsapp && `https://wa.me/${CONFIG.whatsapp}`;
 if (wa) {
-  $("[data-contact]").append(el("li", {}, external(wa, "WhatsApp")));
   const float = $("[data-float]");
   Object.assign(float, { href: wa, target: "_blank", rel: "noopener" });
   float.setAttribute("aria-label", "Écrivez-nous sur WhatsApp");
@@ -245,11 +265,13 @@ if (strip && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   strip.addEventListener("pointerdown", () => held = true);
   ["pointerup", "pointercancel"].forEach(t => addEventListener(t, () => { if (held) { held = false; wait(); } }));
   ["wheel", "touchmove", "focusin"].forEach(t => strip.addEventListener(t, wait, { passive: true }));
+  addEventListener("scroll", () => resumeAt = performance.now() + 800, { passive: true });
   const step = now => {
     const dt = Math.min(now - last, 50);
     last = now;
     const loop = copies[0].copy.offsetLeft - tabs[0].offsetLeft;
-    if (held || now < resumeAt || strip.matches(":hover")) pos = strip.scrollLeft;
+    const box = strip.getBoundingClientRect();
+    if (held || now < resumeAt || strip.matches(":hover") || box.bottom < 0 || box.top > innerHeight) pos = strip.scrollLeft;
     else if (loop > 0) {
       pos = (pos + dt * 0.03) % loop;
       strip.scrollLeft = pos;

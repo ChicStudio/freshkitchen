@@ -170,3 +170,21 @@ html:not(.js) .order,html:not(.js) .cart-btn{display:none}
 .wa{display:flex;justify-content:center;align-items:center;gap:.7rem;margin-top:.9rem;padding:1rem;border-radius:18px;background:#128C4A;color:#fff;font-weight:600}
 .wa:hover{background:#0f7a40}
 .hint{text-align:center;font-size:.8rem;color:#6b6e73;margin-top:.7rem}
+
+.gallery .s0{grid-column:span 4}.gallery .s1,.gallery .s2,.gallery .s3{grid-row:span 2}.gallery .s1{grid-column:span 2}.gallery .s2,.gallery .s3{grid-column:span 1}
+@media(max-width:1024px){.gallery .s0,.gallery .s1{grid-column:span 2}}
+.wa-title{margin-top:1rem}
+.footer{display:block;text-align:left;padding:4rem max(1.25rem,calc((100% - 1200px)/2)) 6.5rem;border-top:3px solid var(--gold)}
+.f-grid{display:grid;grid-template-columns:1.4fr .8fr 1.2fr 1fr;gap:2.5rem}
+.footer h4{font-family:Cormorant,Georgia,serif;font-size:1.4rem;color:#E2AD7F;margin-bottom:.8rem}
+.footer nav ul{display:block}.footer nav li{margin-bottom:.35rem}
+.f-brand img{margin-bottom:.8rem}.f-name{font-family:Cormorant,Georgia,serif;font-size:1.8rem}
+.footer address{margin-bottom:.6rem}
+.f-cta .btn{display:block;text-align:center;margin-bottom:.8rem}
+.f-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid #C88A5655}
+@media(max-width:900px){.f-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.f-grid{grid-template-columns:1fr;text-align:center}.f-brand img{margin-inline:auto}.f-bottom{justify-content:center;text-align:center}}
+dialog.no-native:not([open]){display:none}
+dialog.no-native[open]{position:fixed;inset:0;margin:auto;height:fit-content;z-index:80;box-shadow:0 0 0 100vmax #1d1f21ee}
+dialog.lightbox.no-native button{z-index:81}
+.footer .f-bottom{width:100%;margin-inline:0}

@@ -19,8 +19,8 @@
 <link rel="icon" href="assets/icons/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="script.js?v=4" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Fresh Kitchen", "telephone": "+212529387308", "address": {"@type": "PostalAddress", "streetAddress": "Av. Mohamed El Fassi", "addressLocality": "Agadir", "addressCountry": "MA"}, "servesCuisine": ["Pizza", "Pasta", "Burgers"]}</script>
 </head>
 <body>
@@ -58,7 +58,7 @@
 </section>
 <section class="section" id="gallery">
 <p class="eyebrow">Galerie</p><h2>Découvrez Fresh Kitchen</h2>
-<div class="gallery"><button type="button" class="shot reveal s0" data-full="assets/images/gallery-facade.webp"><img src="assets/images/gallery-facade.webp" alt="Façade de Fresh Kitchen le soir, avec sa terrasse" loading="lazy"></button><button type="button" class="shot reveal s1" data-full="assets/images/gallery-room.webp"><img src="assets/images/gallery-room.webp" alt="Salle aux murs turquoise et tables en bois" loading="lazy"></button><button type="button" class="shot reveal s2" data-full="assets/images/gallery-dining.webp"><img src="assets/images/gallery-dining.webp" alt="Salle en soirée avec sets de table Fresh Kitchen" loading="lazy"></button><button type="button" class="shot reveal s3" data-full="assets/images/gallery-colisee.webp"><img src="assets/images/gallery-colisee.webp" alt="Tableau du Colisée sur mur turquoise" loading="lazy"></button><button type="button" class="shot reveal s4" data-full="assets/images/gallery-wall.webp"><img src="assets/images/gallery-wall.webp" alt="Tableau encadré et applique sur le mur turquoise" loading="lazy"></button><button type="button" class="shot reveal s5" data-full="assets/images/gallery-lights.webp"><img src="assets/images/gallery-lights.webp" alt="Suspensions en globes et verdure" loading="lazy"></button><button type="button" class="shot reveal s6" data-full="assets/images/gallery-front.webp"><img src="assets/images/gallery-front.webp" alt="Entrée vitrée donnant sur la rue" loading="lazy"></button></div>
+<div class="gallery"><button type="button" class="shot reveal s0" data-full="assets/images/gallery-facade.webp"><img src="assets/images/gallery-facade.webp" alt="Façade de Fresh Kitchen le soir, avec sa terrasse" loading="lazy"></button><button type="button" class="shot reveal s1" data-full="assets/images/gallery-room.webp"><img src="assets/images/gallery-room.webp" alt="Salle aux murs turquoise et tables en bois" loading="lazy"></button><button type="button" class="shot reveal s2" data-full="assets/images/gallery-dining.webp"><img src="assets/images/gallery-dining.webp" alt="Salle en soirée avec sets de table Fresh Kitchen" loading="lazy"></button><button type="button" class="shot reveal s3" data-full="assets/images/gallery-colisee.webp"><img src="assets/images/gallery-colisee.webp" alt="Tableau du Colisée sur mur turquoise" loading="lazy"></button></div>
 </section>
 <section class="section tint" id="reviews">
 <p class="eyebrow">Avis</p><h2>La parole à nos clients</h2>
@@ -67,7 +67,7 @@
 <section class="section dark" id="contact">
 <p class="eyebrow">Contact</p><h2>Venez nous voir</h2>
 <div class="info">
-<div class="box reveal"><img src="assets/icons/phone.svg" alt="" width="22" height="22"><h3>Appelez-nous</h3><p><a href="tel:+212529387308">05 29 38 73 08</a></p><ul class="extra" data-contact></ul></div>
+<div class="box reveal"><img src="assets/icons/phone.svg" alt="" width="22" height="22"><h3>Appelez-nous</h3><p><a href="tel:+212529387308">05 29 38 73 08</a></p><h3 class="wa-title">WhatsApp</h3><p><a href="https://wa.me/212680367110" target="_blank" rel="noopener">06 80 36 71 10</a></p><ul class="extra" data-contact></ul></div>
 <div class="box reveal" id="location"><img src="assets/icons/pin.svg" alt="" width="22" height="22"><h3>Adresse</h3><address>Av. Mohamed El Fassi, Agadir, Morocco</address><a class="btn gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fresh+Kitchen%2C+Avenue+Mohamed+El+Fassi%2C+Agadir" target="_blank" rel="noopener">Itinéraire</a></div>
 <div class="box reveal" id="hours"><img src="assets/icons/clock.svg" alt="" width="22" height="22"><h3>Horaires</h3><div data-hours><p>Appelez-nous pour connaître les horaires du jour.</p><a class="btn line" href="tel:+212529387308">Appeler</a></div></div>
 </div>
@@ -75,11 +75,13 @@
 </section>
 </main>
 <footer class="footer">
-<img src="assets/images/logo.webp" alt="Logo Fresh Kitchen" width="96" height="96" loading="lazy">
-<nav aria-label="Pied de page"><ul><li><a href="#home">Accueil</a></li><li><a href="#about">À propos</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">Galerie</a></li><li><a href="#reviews">Avis</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-<address>Av. Mohamed El Fassi, Agadir<br><a href="tel:+212529387308">05 29 38 73 08</a></address>
-<ul class="social" data-social></ul>
-<p class="copy">© <span data-year>2026</span> Fresh Kitchen</p>
+<div class="f-grid">
+<div class="f-brand"><a href="#home" aria-label="Fresh Kitchen, retour en haut"><img src="assets/images/logo.webp" alt="" width="96" height="96" loading="lazy"></a><p class="f-name">Fresh Kitchen</p><p>Pizza au feu de bois, pâtes, burgers et desserts maison à Agadir.</p></div>
+<nav aria-label="Pied de page"><h4>Navigation</h4><ul><li><a href="#home">Accueil</a></li><li><a href="#about">À propos</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">Galerie</a></li><li><a href="#reviews">Avis</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<div><h4>Contact</h4><address>Av. Mohamed El Fassi, Agadir</address><p>Tél. : <a href="tel:+212529387308">05 29 38 73 08</a></p><p>WhatsApp : <a href="https://wa.me/212680367110" target="_blank" rel="noopener">06 80 36 71 10</a></p><ul class="social" data-social></ul></div>
+<div class="f-cta"><h4>Une petite faim ?</h4><a class="btn gold" href="#menu">Commander</a><a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fresh+Kitchen%2C+Avenue+Mohamed+El+Fassi%2C+Agadir" target="_blank" rel="noopener">Itinéraire</a></div>
+</div>
+<div class="f-bottom"><p class="copy">© <span data-year>2026</span> Fresh Kitchen · Agadir</p><a href="#home">Retour en haut ↑</a></div>
 </footer>
 <a class="float" data-float href="tel:+212529387308" aria-label="Appeler Fresh Kitchen"><img src="assets/icons/phone.svg" alt="" width="22" height="22"></a>
 <dialog class="sheet" data-product aria-labelledby="p-name">
